@@ -33,7 +33,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "mbm_events.db"))
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=os.path.join(BASE_DIR, "img"), static_url_path="/img")
 app.secret_key = os.environ.get("SECRET_KEY", "mbm-event-super-secret-key-2026")
 
 # Gmail SMTP Settings
@@ -1669,7 +1669,7 @@ TEMPLATES = {
 <div class="min-h-[100dvh] bg-gradient-to-br from-indigo-950 via-purple-900 to-indigo-800 text-white">
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold shrink-0">MBM</div>
+      <img src="{{ url_for('static', filename='majlisbeliamalaysia.png') }}" alt="Majlis Belia Malaysia" class="w-10 h-10 rounded-xl object-contain shrink-0" />
       <div>
         <div class="font-bold text-base sm:text-lg leading-tight">MBM Event Hub</div>
         <div class="text-[11px] sm:text-xs text-indigo-200">Booth QR Check-In, Points & Prize System</div>
@@ -1680,7 +1680,7 @@ TEMPLATES = {
         <a href="{{ url_for('dashboard_redirect') }}" class="px-3.5 py-2 rounded-xl bg-white text-indigo-900 font-semibold text-xs sm:text-sm">Dashboard</a>
         <a href="{{ url_for('logout') }}" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs sm:text-sm">Logout</a>
       {% else %}
-        <a href="#admin-login" class="px-3.5 py-2 rounded-xl bg-white/15 text-xs sm:text-sm font-semibold">Sign In</a>
+        <a href="#admin-login" class="hidden sm:inline-block px-3.5 py-2 rounded-xl bg-white/15 text-xs sm:text-sm font-semibold">Sign In</a>
       {% endif %}
     </div>
   </nav>
